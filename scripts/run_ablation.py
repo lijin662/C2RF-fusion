@@ -12,7 +12,7 @@ PROJECT = HERE
 RUNNER = HERE / 'run.py'
 TRAIN = {
     'roadscene': ('baseline', 'rfl', 'rdfe_rfl', 'rdfe_cig_rfl', 'no_rfl', 'no_rdfe', 'no_cig'),
-    'osdataset': ('baseline', 'rfl'),
+    'osdataset': ('baseline', 'rfl', 'no_rmsc'),
 }
 EVAL = {
     'roadscene': ('baseline', 'rfl', 'rdfe_rfl', 'rdfe_cig_rfl', 'no_rfl', 'no_rdfe', 'no_cig', 'no_ddc', 'full'),
@@ -20,7 +20,7 @@ EVAL = {
 }
 REUSE = {
     'roadscene': {'full': 'rdfe_cig_rfl', 'no_ddc': 'rdfe_cig_rfl'},
-    'osdataset': {'full': 'rfl', 'no_dlc': 'rfl', 'no_rmsc': 'rfl', 'no_rfl': 'baseline'},
+    'osdataset': {'full': 'rfl', 'no_dlc': 'rfl', 'no_rfl': 'baseline'},
 }
 
 

@@ -1,0 +1,1 @@
+RoadScene only. Warm-start v19 selected checkpoint. SSIM training weight25, batch16, fp32, seed42. Target test SSIM>=.8 is aspirational, not guaranteed. Full12 metrics remain required. Queued after OS quarter COMPLETE to avoid GPU OOM. Same evaluation protocol; no metric changes.

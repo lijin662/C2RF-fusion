@@ -1,0 +1,134 @@
+[
+  {
+    "file": "208.png",
+    "roi": [
+      160,
+      96,
+      64,
+      64
+    ],
+    "local_edge_gain": 0.378,
+    "panel": "figures/candidates/osdataset/208.png"
+  },
+  {
+    "file": "394.png",
+    "roi": [
+      64,
+      160,
+      64,
+      64
+    ],
+    "local_edge_gain": 2.229,
+    "panel": "figures/candidates/osdataset/394.png"
+  },
+  {
+    "file": "562.png",
+    "roi": [
+      32,
+      160,
+      64,
+      64
+    ],
+    "local_edge_gain": 2.732,
+    "panel": "figures/candidates/osdataset/562.png"
+  },
+  {
+    "file": "571.png",
+    "roi": [
+      128,
+      64,
+      64,
+      64
+    ],
+    "local_edge_gain": 0.041,
+    "panel": "figures/candidates/osdataset/571.png"
+  },
+  {
+    "file": "696.png",
+    "roi": [
+      192,
+      0,
+      64,
+      64
+    ],
+    "local_edge_gain": 2.422,
+    "panel": "figures/candidates/osdataset/696.png"
+  },
+  {
+    "file": "892.png",
+    "roi": [
+      64,
+      128,
+      64,
+      64
+    ],
+    "local_edge_gain": 1.159,
+    "panel": "figures/candidates/osdataset/892.png"
+  },
+  {
+    "file": "194.png",
+    "roi": [
+      32,
+      0,
+      64,
+      64
+    ],
+    "local_edge_gain": 0.978,
+    "panel": "figures/candidates/osdataset/194.png"
+  },
+  {
+    "file": "914.png",
+    "roi": [
+      64,
+      32,
+      64,
+      64
+    ],
+    "local_edge_gain": 2.001,
+    "panel": "figures/candidates/osdataset/914.png"
+  },
+  {
+    "file": "304.png",
+    "roi": [
+      160,
+      128,
+      64,
+      64
+    ],
+    "local_edge_gain": 0.796,
+    "panel": "figures/candidates/osdataset/304.png"
+  },
+  {
+    "file": "924.png",
+    "roi": [
+      160,
+      192,
+      64,
+      64
+    ],
+    "local_edge_gain": 2.135,
+    "panel": "figures/candidates/osdataset/924.png"
+  },
+  {
+    "file": "653.png",
+    "roi": [
+      160,
+      160,
+      64,
+      64
+    ],
+    "local_edge_gain": 2.968,
+    "panel": "figures/candidates/osdataset/653.png"
+  },
+  {
+    "file": "672.png",
+    "roi": [
+      160,
+      64,
+      64,
+      64
+    ],
+    "local_edge_gain": 1.238,
+    "panel": "figures/candidates/osdataset/672.png"
+  }
+]

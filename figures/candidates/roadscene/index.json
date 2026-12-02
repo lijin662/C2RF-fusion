@@ -1,0 +1,134 @@
+[
+  {
+    "file": "FLIR_04607.png",
+    "roi": [
+      175,
+      70,
+      71,
+      71
+    ],
+    "local_edge_gain": 2.512,
+    "panel": "figures/candidates/roadscene/FLIR_04607.png"
+  },
+  {
+    "file": "FLIR_07360.png",
+    "roi": [
+      252,
+      210,
+      85,
+      85
+    ],
+    "local_edge_gain": 0.625,
+    "panel": "figures/candidates/roadscene/FLIR_07360.png"
+  },
+  {
+    "file": "FLIR_09336.png",
+    "roi": [
+      384,
+      192,
+      64,
+      64
+    ],
+    "local_edge_gain": 1.137,
+    "panel": "figures/candidates/roadscene/FLIR_09336.png"
+  },
+  {
+    "file": "FLIR_video_00843.png",
+    "roi": [
+      0,
+      136,
+      68,
+      68
+    ],
+    "local_edge_gain": 0.908,
+    "panel": "figures/candidates/roadscene/FLIR_video_00843.png"
+  },
+  {
+    "file": "FLIR_video_03894.png",
+    "roi": [
+      205,
+      205,
+      82,
+      82
+    ],
+    "local_edge_gain": 0.875,
+    "panel": "figures/candidates/roadscene/FLIR_video_03894.png"
+  },
+  {
+    "file": "FLIR_05893.png",
+    "roi": [
+      400,
+      0,
+      81,
+      81
+    ],
+    "local_edge_gain": 0.697,
+    "panel": "figures/candidates/roadscene/FLIR_05893.png"
+  },
+  {
+    "file": "FLIR_08914.png",
+    "roi": [
+      112,
+      168,
+      57,
+      57
+    ],
+    "local_edge_gain": 1.523,
+    "panel": "figures/candidates/roadscene/FLIR_08914.png"
+  },
+  {
+    "file": "FLIR_08248.png",
+    "roi": [
+      304,
+      0,
+      77,
+      77
+    ],
+    "local_edge_gain": 0.581,
+    "panel": "figures/candidates/roadscene/FLIR_08248.png"
+  },
+  {
+    "file": "FLIR_06832.png",
+    "roi": [
+      46,
+      0,
+      93,
+      93
+    ],
+    "local_edge_gain": 1.043,
+    "panel": "figures/candidates/roadscene/FLIR_06832.png"
+  },
+  {
+    "file": "FLIR_06570.png",
+    "roi": [
+      159,
+      0,
+      106,
+      106
+    ],
+    "local_edge_gain": 2.153,
+    "panel": "figures/candidates/roadscene/FLIR_06570.png"
+  },
+  {
+    "file": "FLIR_07504.png",
+    "roi": [
+      102,
+      170,
+      69,
+      69
+    ],
+    "local_edge_gain": 1.191,
+    "panel": "figures/candidates/roadscene/FLIR_07504.png"
+  },
+  {
+    "file": "FLIR_video_00248.png",
+    "roi": [
+      135,
+      135,
+      54,
+      54
+    ],
+    "local_edge_gain": 0.738,
+    "panel": "figures/candidates/roadscene/FLIR_video_00248.png"
+  }
+]

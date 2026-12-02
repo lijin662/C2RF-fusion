@@ -23,7 +23,7 @@ def roi(base,improved):
    candidates.append((diff,x,y,side))
  return max(candidates) if candidates else (0,0,0,min(h,w))
 def panel(name,imgs,rect,score,target):
- tile=256;head=26;gap=8;canvas=Image.new('RGB',(6*(tile+gap)+gap,2*(tile+gap+head)+gap),(255,255,255));d=ImageDraw.Draw(canvas)
+ tile=256;head=26;gap=8;canvas=Image.new('RGB',(3*(tile+gap)+gap,2*(tile+gap+head)+gap),(255,255,255));d=ImageDraw.Draw(canvas)
  labels=['Source A','Source B','C2RF baseline','RASC-Fuse','Baseline ROI','RASC-Fuse ROI']
  x,y,side=rect
  views=imgs+[imgs[2].crop((x,y,x+side,y+side)),imgs[3].crop((x,y,x+side,y+side))]
@@ -34,7 +34,7 @@ def panel(name,imgs,rect,score,target):
   if i in (2,3):
    sx=tile/im.width;sy=tile/im.height
    d.rectangle((px+round(x*sx),py+head+round(y*sy),px+round((x+side)*sx),py+head+round((y+side)*sy)),outline=(255,0,0),width=3)
- d.text((3*(tile+gap)+gap,20),name+' | local edge gain '+format(score,'.2f'),fill=(0,0,0),font=FONT)
+ d.text((gap,2*(tile+gap+head)-4),name+' | local edge gain '+format(score,'.2f'),fill=(0,0,0),font=FONT)
  canvas.save(target)
 for profile,(dataset,bmetric,pmetric) in PROFILES.items():
  b=json.loads((SOURCE/bmetric).read_text());p=json.loads((SOURCE/pmetric).read_text());assert b['source_fingerprint']==p['source_fingerprint']

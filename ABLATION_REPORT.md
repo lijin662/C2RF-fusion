@@ -1,17 +1,5 @@
-# Ablation validation report
+# Ablation validation status
 
-All values below are from executed validation metrics. A missing variant remains missing, and no result is estimated.
+RoadScene: 9 evaluated variants, all from a consistent 20-epoch protocol; details in figures/roadscene_ablation_validation.csv.
 
-## RoadScene
-
-Variants: baseline, full, no_cig, no_ddc, no_rdfe, no_rfl, rdfe_cig_rfl, rdfe_rfl, rfl
-
-Full model beats baseline on 12/12 metrics: EN, SD, SF, MI, AG, CC, SCD, SSIM, VIF, Qabf, MSE, PSNR.
-
-## OSDataset
-
-Variants: baseline, full, no_dlc, no_rfl, no_rmsc, rfl
-
-Full model beats baseline on 10/12 metrics: SD, SF, MI, AG, SCD, SSIM, VIF, Qabf, MSE, PSNR.
-
-Detailed values: figures/ablation_validation.csv. Training logs and checkpoints remain under ignored results/ablation/.
+OSDataset: previous same-budget ablation rows were withdrawn because the full inference reused a checkpoint trained without RMSC. Corrected full and no_rfl checkpoints are retraining independently. OS rows and process plots will be published only after reevaluation.

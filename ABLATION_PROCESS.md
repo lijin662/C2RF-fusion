@@ -37,6 +37,5 @@ The runner defines a module mask for every variant. The train variants use indep
 - figures/ablation_validation.csv: per-variant mean of all 12 metrics.
 - figures/*_ablation_training.png/pdf: per-variant training traces.
 - figures/*_ablation_heatmap.png/pdf: relative validation changes from the new same-budget baseline.
-- figures/ablation_execution_logs.tar.gz: source training and evaluation logs, after both datasets are complete.
 
 Loss curves with different loss definitions have different scales; compare their within-run convergence and use the common 12-metric protocol for between-variant quality. The primary final-checkpoint result is in figures/validation_baseline_vs_rasc.csv. The test split participated in earlier model selection, so independent holdout evaluation is still needed for a formal paper claim.

@@ -5,3 +5,4 @@ results/
 *.pth
 dataset/
 downloads/
+*.log

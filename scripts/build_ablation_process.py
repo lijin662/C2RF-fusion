@@ -20,7 +20,7 @@ for profile,dataset in [('roadscene','RoadScene'),('osdataset','OSDataset')]:
   trained=source in ab.TRAIN[profile]
   log=DATA/profile/'logs'/('train-'+source+'.log')
   if profile=='osdataset' and source=='no_rmsc':log=DATA/'logs/os-no-rmsc.log'
-  if profile=='osdataset' and source in ('full','no_rfl'):log=DATA/'logs'/('os-retrain-'+source+'.log')
+  if profile=='osdataset' and source in ('full','no_rfl'):log=DATA/'logs'/('os-retrain-'+source.replace('_','-')+'.log')
   ckpt=DATA/profile/'train'/dataset/source/'latest.pt'
   metric=next((r for r in metric_rows if r['dataset']==dataset and r['variant']==variant),None)
   if metric is None:raise RuntimeError('missing metrics: '+profile+'/'+variant)

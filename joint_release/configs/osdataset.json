@@ -1,0 +1,39 @@
+{
+  "name": "RASC-Fuse",
+  "dataset": "OSDataset",
+  "data_root": "dataset",
+  "selected_checkpoint": "result/round-20261124-v61-train/OSDataset/os-v61-mse10-e24/epoch_0024.pt",
+  "baseline_checkpoint": "result/OSDataset/os-baseline/epoch_0150.pt",
+  "modules": {
+    "RDFE": false,
+    "CIG": false,
+    "RFL": true,
+    "DLC": true,
+    "DDC": false,
+    "RMSC": true
+  },
+  "calibration": {
+    "threshold": 100,
+    "dark_clahe": 0.015,
+    "bright_clahe": 0.03,
+    "dark_source": 0.02,
+    "bright_source": 0.012
+  },
+  "train": {
+    "batch_size": 16,
+    "workers": 8,
+    "crop_size": 256,
+    "epochs": 20,
+    "warmup_epochs": 3,
+    "lr": 0.0001,
+    "optimizer": "adamw",
+    "weight_decay": 0.0001,
+    "seed": 42,
+    "precision": "bf16",
+    "structure_weight": 22,
+    "gradient_weight": 24,
+    "contrast_weight": 13,
+    "detail_weight": 13,
+    "reliability_floor": 1.0
+  }
+}

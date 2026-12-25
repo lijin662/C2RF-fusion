@@ -10,15 +10,23 @@ One fusion network for aligned visible–infrared and optical–SAR pairs. The s
 ## Code and results
 
 - [Model implementation](joint_release/model/) · [Modules](joint_release/model/modules/) · [Configurations](joint_release/configs/)
-- [Joint training](joint_release/joint_same_checkpoint.py) · [Held-out evaluation](joint_release/joint_heldout.py) · [Ablation reporting](joint_release/ablation_report.py)
+- [Joint training, inference and evaluation](run.py)
 - [Five-model comparison](joint_release/benchmarks/comparison12.csv) · [Complexity and latency](joint_release/benchmarks/complexity.csv) · [Benchmark scripts](joint_release/benchmarks/)
 - [Test metrics](joint_release/results/test_comparison.csv) · [Validation ablations](joint_release/results/ablation_val.csv)
 - [Methods and results (Chinese PDF)](docs/RASC-Fuse.pdf) · [XeLaTeX source](docs/RASC-Fuse.tex) · [Editable architecture diagrams](docs/RASC-Fuse_Architecture_and_Modules.pptx)
 
-## Reproduction scope
+## Portable execution
 
-Read the [experiment notes](joint_release/README.md) first. The drivers depend on the original experiment checkout, prepared data and external weights. Set RASC_ORIGINAL to that checkout. Joint continuation expects seed43/train/OSDataset/os_cig/latest.pt under the parent of the experiment root. The requirements file covers the base environment. External adapters assume the server directory layout and separate [CDDFuse](https://github.com/Zhaozixiang1228/MMIF-CDDFuse), [IFCNN](https://github.com/uzeful/IFCNN) and [SeAFusion](https://github.com/Linfeng-Tang/SeAFusion) repositories and pretrained weights. No datasets, logs or checkpoints are included.
+```bash
+conda activate useful
+pip install -r requirements.txt
+python run.py train --data-root /path/to/dataset --output outputs/train
+python run.py train --data-root /path/to/dataset --checkpoint /path/to/initial.pt --output outputs/continue
+python run.py evaluate --data-root /path/to/dataset --checkpoint /path/to/joint.pt --output outputs/test --gpu 0
+```
 
-The validation ablations use 22 and 952 pairs. Full includes CCR. The selected model is w/o CCR. EDR and DSR removals were measured with CCR active. CIG and RFL were held fixed. Latency was measured on a shared RTX 5090.
+Expected layout is `dataset/{train,test}/{RoadScene,OSDataset}/{ir,vi}`. Optical/visible images use vi, SAR/infrared images use ir. Inputs must be aligned. Training mixes both domains in one network and writes a checkpoint under `outputs/train/OSDataset/shared/latest.pt`. Inference and evaluation load that exact checkpoint for both datasets and record SHA-256 in shared_checkpoint.json. Both use EDR, CIG and DSR, with CCR disabled. Pass native training options after the launcher options, for example `--batch_size 16 --precision bf16 --n_ep_Fu 20`. Run `python run.py --help` or add `--dry-run` to inspect commands.
 
-[Original experiment checkout](https://github.com/lijin662/C2RF-fusion/tree/4601260) · [C2RF baseline](https://github.com/lijin662/C2RF-fusion/tree/60b0fd7)
+A supplied initialization checkpoint must use the compatible C2RF fusion state format. Starting from scratch runs reconstruction then joint fusion training. It does not reproduce the historical selected checkpoint without the original initialization weights and schedule. External benchmark adapters retain external model dependencies and are separate from this portable main-model workflow.
+
+Historical validation ablations include CCR. Original experiment drivers remain available in Git history. Data, trained weights and logs are not distributed here.

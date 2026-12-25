@@ -239,6 +239,8 @@ def main(opts):
         if ema is not None:
             checkpoint.update({'ema_model': ema.state, 'ema_updates': ema.updates})
         temporary = destination / 'latest.tmp'
+        if os.getenv('RASC_JOINT_TRAIN') == '1':
+            checkpoint['joint_datasets'] = ['OSDataset', 'RoadScene']
         torch.save(checkpoint, temporary)
         temporary.replace(destination / 'latest.pt')
         if (epoch + 1) % opts.model_save_freq == 0 or epoch + 1 == opts.n_ep_Fu:

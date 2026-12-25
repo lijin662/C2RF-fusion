@@ -1,0 +1,224 @@
+{
+  "selection": "Visible texture descriptors are heuristic, not semantic annotations. Within each group we favor large real ROI changes.",
+  "source_fingerprint": "9c1784ff53bfca372dc7bebdc88f18c3f8628207d34177960bc2bb38d13b7d28",
+  "total_pairs": 23,
+  "map_limit": 75,
+  "groups": [
+    [
+      {
+        "name": "FLIR_07206.png",
+        "texture": 2.9520602226257324,
+        "axial": 0.20992381870746613,
+        "directional": 0.14409500360488892,
+        "roi": [
+          70,
+          98,
+          64
+        ],
+        "delta": 60.989990234375,
+        "group": "Quiet visible texture"
+      },
+      {
+        "name": "FLIR_01415.png",
+        "texture": 2.761826753616333,
+        "axial": 0.1576889008283615,
+        "directional": 0.21849535405635834,
+        "roi": [
+          427,
+          219,
+          64
+        ],
+        "delta": 46.432861328125,
+        "group": "Quiet visible texture"
+      },
+      {
+        "name": "FLIR_09376.png",
+        "texture": 2.2694664001464844,
+        "axial": 0.33227816224098206,
+        "directional": 0.21341827511787415,
+        "roi": [
+          425,
+          163,
+          64
+        ],
+        "delta": 38.39591598510742,
+        "group": "Quiet visible texture"
+      },
+      {
+        "name": "FLIR_07732.png",
+        "texture": 1.9347621202468872,
+        "axial": 0.2645096778869629,
+        "directional": 0.22057121992111206,
+        "roi": [
+          321,
+          198,
+          64
+        ],
+        "delta": 33.84228515625,
+        "group": "Quiet visible texture"
+      }
+    ],
+    [
+      {
+        "name": "FLIR_07555.png",
+        "texture": 2.964500904083252,
+        "axial": 0.3925715982913971,
+        "directional": 0.0764542669057846,
+        "roi": [
+          47,
+          122,
+          64
+        ],
+        "delta": 41.13972854614258,
+        "group": "Axis-aligned edges"
+      },
+      {
+        "name": "FLIR_04229.png",
+        "texture": 5.2019572257995605,
+        "axial": 0.28775086998939514,
+        "directional": 0.274305135011673,
+        "roi": [
+          12,
+          12,
+          64
+        ],
+        "delta": 37.05289840698242,
+        "group": "Axis-aligned edges"
+      },
+      {
+        "name": "FLIR_04997.png",
+        "texture": 7.22575044631958,
+        "axial": 0.31825339794158936,
+        "directional": 0.16605710983276367,
+        "roi": [
+          406,
+          18,
+          64
+        ],
+        "delta": 36.693603515625,
+        "group": "Axis-aligned edges"
+      },
+      {
+        "name": "FLIR_01932.png",
+        "texture": 3.7999417781829834,
+        "axial": 0.3453400731086731,
+        "directional": 0.30674266815185547,
+        "roi": [
+          238,
+          39,
+          64
+        ],
+        "delta": 33.61140823364258,
+        "group": "Axis-aligned edges"
+      }
+    ],
+    [
+      {
+        "name": "FLIR_00306.png",
+        "texture": 4.5878825187683105,
+        "axial": 0.12276032567024231,
+        "directional": 0.19599850475788116,
+        "roi": [
+          296,
+          50,
+          64
+        ],
+        "delta": 42.2744140625,
+        "group": "Directional texture"
+      },
+      {
+        "name": "FLIR_04726.png",
+        "texture": 5.083505153656006,
+        "axial": 0.19721990823745728,
+        "directional": 0.20192120969295502,
+        "roi": [
+          0,
+          188,
+          64
+        ],
+        "delta": 34.82966995239258,
+        "group": "Directional texture"
+      },
+      {
+        "name": "FLIR_05095.png",
+        "texture": 5.142702102661133,
+        "axial": 0.21046830713748932,
+        "directional": 0.20398907363414764,
+        "roi": [
+          425,
+          1,
+          64
+        ],
+        "delta": 28.85091209411621,
+        "group": "Directional texture"
+      },
+      {
+        "name": "FLIR_00288.png",
+        "texture": 3.1414921283721924,
+        "axial": 0.2948494553565979,
+        "directional": 0.37667316198349,
+        "roi": [
+          402,
+          13,
+          64
+        ],
+        "delta": 41.75626754760742,
+        "group": "Directional texture"
+      }
+    ],
+    [
+      {
+        "name": "FLIR_04943.png",
+        "texture": 4.727677822113037,
+        "axial": 0.24853000044822693,
+        "directional": 0.16757631301879883,
+        "roi": [
+          202,
+          221,
+          64
+        ],
+        "delta": 49.94514846801758,
+        "group": "Dense visible texture"
+      },
+      {
+        "name": "FLIR_04929.png",
+        "texture": 4.457595348358154,
+        "axial": 0.27901437878608704,
+        "directional": 0.039215460419654846,
+        "roi": [
+          177,
+          24,
+          64
+        ],
+        "delta": 35.95735549926758,
+        "group": "Dense visible texture"
+      },
+      {
+        "name": "FLIR_08768.png",
+        "texture": 4.578692436218262,
+        "axial": 0.280666708946228,
+        "directional": 0.05154794827103615,
+        "roi": [
+          263,
+          210,
+          64
+        ],
+        "delta": 35.19449996948242,
+        "group": "Dense visible texture"
+      },
+      {
+        "name": "FLIR_09367.png",
+        "texture": 4.507977485656738,
+        "axial": 0.21781615912914276,
+        "directional": 0.13902537524700165,
+        "roi": [
+          44,
+          20,
+          64
+        ],
+        "delta": 25.1923828125,
+        "group": "Dense visible texture"
+      }
+    ]
+  ]
+}

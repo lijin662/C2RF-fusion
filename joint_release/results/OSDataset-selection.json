@@ -1,0 +1,224 @@
+{
+  "selection": "Visible texture descriptors are heuristic, not semantic annotations. Within each group we favor large real ROI changes.",
+  "source_fingerprint": "7b85cb418cb2ce27cdc25ee4b190e89b0b26727364739ccc320c35fc321c94da",
+  "total_pairs": 1696,
+  "map_limit": 70,
+  "groups": [
+    [
+      {
+        "name": "1029.png",
+        "texture": 3.7295780181884766,
+        "axial": 0.25788238644599915,
+        "directional": 0.15250219404697418,
+        "roi": [
+          46,
+          75,
+          64
+        ],
+        "delta": 58.29248046875,
+        "group": "Quiet visible texture"
+      },
+      {
+        "name": "1022.png",
+        "texture": 3.8229856491088867,
+        "axial": 0.25627341866493225,
+        "directional": 0.2583869993686676,
+        "roi": [
+          109,
+          114,
+          64
+        ],
+        "delta": 55.48681640625,
+        "group": "Quiet visible texture"
+      },
+      {
+        "name": "932.png",
+        "texture": 3.8186473846435547,
+        "axial": 0.24344775080680847,
+        "directional": 0.17453522980213165,
+        "roi": [
+          192,
+          192,
+          64
+        ],
+        "delta": 50.94140625,
+        "group": "Quiet visible texture"
+      },
+      {
+        "name": "930.png",
+        "texture": 3.1781389713287354,
+        "axial": 0.2351710945367813,
+        "directional": 0.14542168378829956,
+        "roi": [
+          32,
+          9,
+          64
+        ],
+        "delta": 49.857177734375,
+        "group": "Quiet visible texture"
+      }
+    ],
+    [
+      {
+        "name": "663.png",
+        "texture": 7.24043083190918,
+        "axial": 0.27007466554641724,
+        "directional": 0.08685535937547684,
+        "roi": [
+          151,
+          94,
+          64
+        ],
+        "delta": 41.05810546875,
+        "group": "Axis-aligned edges"
+      },
+      {
+        "name": "435.png",
+        "texture": 5.857412338256836,
+        "axial": 0.2979758083820343,
+        "directional": 0.026249350979924202,
+        "roi": [
+          167,
+          192,
+          64
+        ],
+        "delta": 35.667236328125,
+        "group": "Axis-aligned edges"
+      },
+      {
+        "name": "17.png",
+        "texture": 5.500874996185303,
+        "axial": 0.4269726276397705,
+        "directional": 0.612877368927002,
+        "roi": [
+          51,
+          150,
+          64
+        ],
+        "delta": 33.490234375,
+        "group": "Axis-aligned edges"
+      },
+      {
+        "name": "89.png",
+        "texture": 6.2153639793396,
+        "axial": 0.33939409255981445,
+        "directional": 0.35471057891845703,
+        "roi": [
+          31,
+          192,
+          64
+        ],
+        "delta": 33.490234375,
+        "group": "Axis-aligned edges"
+      }
+    ],
+    [
+      {
+        "name": "871.png",
+        "texture": 3.9866271018981934,
+        "axial": 0.1439097821712494,
+        "directional": 0.17745819687843323,
+        "roi": [
+          36,
+          28,
+          64
+        ],
+        "delta": 47.66748046875,
+        "group": "Directional texture"
+      },
+      {
+        "name": "867.png",
+        "texture": 4.6571197509765625,
+        "axial": 0.08327595144510269,
+        "directional": 0.15968717634677887,
+        "roi": [
+          158,
+          88,
+          64
+        ],
+        "delta": 46.894775390625,
+        "group": "Directional texture"
+      },
+      {
+        "name": "728.png",
+        "texture": 4.490035057067871,
+        "axial": -0.025552179664373398,
+        "directional": 0.1376628875732422,
+        "roi": [
+          122,
+          129,
+          64
+        ],
+        "delta": 42.078369140625,
+        "group": "Directional texture"
+      },
+      {
+        "name": "528.png",
+        "texture": 3.8903017044067383,
+        "axial": -0.12766622006893158,
+        "directional": 0.14638841152191162,
+        "roi": [
+          149,
+          60,
+          64
+        ],
+        "delta": 40.822509765625,
+        "group": "Directional texture"
+      }
+    ],
+    [
+      {
+        "name": "827.png",
+        "texture": 6.023649215698242,
+        "axial": 0.21458519995212555,
+        "directional": 0.024405863136053085,
+        "roi": [
+          165,
+          8,
+          64
+        ],
+        "delta": 40.78759765625,
+        "group": "Dense visible texture"
+      },
+      {
+        "name": "825.png",
+        "texture": 7.316350936889648,
+        "axial": 0.20616459846496582,
+        "directional": 0.026654306799173355,
+        "roi": [
+          130,
+          67,
+          64
+        ],
+        "delta": 38.66064453125,
+        "group": "Dense visible texture"
+      },
+      {
+        "name": "1162.png",
+        "texture": 6.7049126625061035,
+        "axial": -0.05470621585845947,
+        "directional": 0.09088601171970367,
+        "roi": [
+          189,
+          21,
+          64
+        ],
+        "delta": 35.10693359375,
+        "group": "Dense visible texture"
+      },
+      {
+        "name": "717.png",
+        "texture": 6.529942035675049,
+        "axial": 0.06196948140859604,
+        "directional": 0.06448773294687271,
+        "roi": [
+          110,
+          183,
+          64
+        ],
+        "delta": 34.25732421875,
+        "group": "Dense visible texture"
+      }
+    ]
+  ]
+}

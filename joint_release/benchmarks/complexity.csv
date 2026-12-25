@@ -1,0 +1,6 @@
+model,gpu,gpu_index,parameters,flops_conv_matmul,latency_median_ms,latency_mean_ms,input,warmup,iterations,concurrent_gpu_usage
+C2RF,NVIDIA GeForce RTX 5090,0,1325073,246790893696,11.898655891418457,14.175955772399902,two 1x1x256x256 FP32 tensors,20,100,"possible, repeat on idle GPU for paper"
+CDDFuse,NVIDIA GeForce RTX 5090,1,1188272,236260892160,18.143744468688965,20.328818492889404,two 1x1x256x256 FP32 tensors,20,100,"possible, repeat on idle GPU for paper"
+IFCNN,NVIDIA GeForce RTX 5090,0,83587,16986931200,0.46003198623657227,0.4612176004052162,two 1x1x256x256 FP32 tensors,20,100,"possible, repeat on idle GPU for paper"
+RASC-Fuse,NVIDIA GeForce RTX 5090,0,1338419,248569475588,13.353792190551758,15.535435905456543,two 1x1x256x256 FP32 tensors,20,100,"possible, repeat on idle GPU for paper"
+SeAFusion,NVIDIA GeForce RTX 5090,1,166883,21774794752,1.0333119630813599,1.036961281299591,two 1x1x256x256 FP32 tensors,20,100,"possible, repeat on idle GPU for paper"

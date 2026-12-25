@@ -1,0 +1,111 @@
+\documentclass[UTF8,fontset=fandol,10pt,a4paper]{ctexart}
+\usepackage[margin=18mm,headheight=16pt]{geometry}
+\usepackage{amsmath,booktabs,fancyhdr,xcolor,hyperref}
+\definecolor{ink}{HTML}{174972}
+\definecolor{sea}{HTML}{00786F}
+\pagestyle{fancy}\fancyhf{}\lhead{\sffamily\color{ink}RASC-Fuse\quad / \quad Joint fusion}\rhead{\small RoadScene  +  OSDataset}\cfoot{\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{3pt}
+\renewcommand{\arraystretch}{1.13}
+\newcommand{\tit}[1]{{\LARGE\bfseries\color{ink}#1\par}\medskip}
+\newcommand{\subt}[1]{\par\medskip{\large\bfseries\color{sea}#1\par}}
+\begin{document}
+\tit{RASC-Fuse 共享权重融合模型与消融实验}
+RoadScene 的可见光与红外图像、OSDataset 的光学与 SAR 图像均已对齐。两组输入使用同一份联合训练权重，无需按数据集切换模型。本文讨论融合阶段，主模型关闭 CCR。
+\begin{center}\color{ink}\bfseries
+双模态输入 $\to$ 编码器 $\to$ EDR $\to$ CIG 门控融合 $\to$ 解码器 $\to$ DSR $\to$ 融合图像
+\end{center}
+\subt{EDR\quad Encoder Detail Refinement}
+编码后，EDR 分别处理两路细节特征。设 $A_k$ 表示 $k\times k$ 平均池化，$X$ 表示一路特征。EDR 比较两个尺度的局部残差，沿通道计算每个位置的余弦相似度。
+\[
+R_k=X-A_k(X),\quad s=\operatorname{clip}(\cos_c(R_3,R_7),0,1),\quad
+X'=X+\gamma\odot s\odot R_3 .
+\]
+两种尺度的残差方向越一致，细尺度残差的权重越大。可学习的通道增益 $\gamma$ 控制修正幅度。
+\subt{CIG\quad Complementary Interaction Gate}
+在融合层内部，CIG 对两路特征沿通道归一化，得到 $U,V$。绝对差描述模态间的分歧，逐元素乘积提供共同响应。四组特征沿通道拼接后进入校正分支。
+\[
+Z=[U,V,|U-V|,U\odot V],\qquad
+Z\xrightarrow{1\times1}\mathrm{DWConv}_{5\times5}\xrightarrow{1\times1}
+(\Delta_1,\Delta_2).
+\]
+分支通过 $\tanh$ 限制两路修正量，再更新原门控。融合层据此调整两路特征的贡献。
+\subt{DSR\quad Decoder Scale Refinement}
+解码器输出融合图像 $Y$ 后，DSR 用局部平均 $L$ 分离高频细节和低频对比度，并分别学习标量权重 $\alpha,\beta$。其中 $\bar L$ 表示空间均值。
+\[
+L=A_5(Y),\qquad Y'=Y+\alpha(Y-L)+\beta(L-\bar L).
+\]
+EDR 和 DSR 的增益、CIG 校正分支末层均以零初始化，训练开始时三处修正量均为零。
+\subt{RFL\quad Reliability Fusion Loss}
+训练时，RFL 根据两张源图与融合图计算强度、梯度和结构约束。它只参与训练，推理时无需计算损失。
+\newpage
+\tit{独立测试集上的融合质量}
+每个数据集的 12 项指标均优于重训 C2RF。表中差值为 RASC-Fuse 减去 C2RF。MSE 越低越好，其余指标越高越好。
+\subt{表 1\quad 同一检查点在两组测试数据上的表现}
+\begin{center}\small\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}\toprule
+&\multicolumn{3}{c}{RoadScene（23 对）}&\multicolumn{3}{c}{OSDataset（1,696 对）}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+指标&C2RF&RASC-Fuse&差值&C2RF&RASC-Fuse&差值\\\midrule
+EN&6.95520&7.13035&\color{sea}$+0.17514$&7.06670&7.07762&\color{sea}$+0.01092$\\
+SD&37.98459&40.72303&\color{sea}$+2.73844$&41.63892&43.57284&\color{sea}$+1.93392$\\
+SF&12.22518&14.02174&\color{sea}$+1.79655$&42.14978&42.34167&\color{sea}$+0.19189$\\
+MI&2.79700&2.95472&\color{sea}$+0.15773$&2.34453&2.65709&\color{sea}$+0.31256$\\
+AG&4.73783&5.11375&\color{sea}$+0.37592$&15.49348&15.58733&\color{sea}$+0.09385$\\
+CC&0.52579&0.56855&\color{sea}$+0.04277$&0.60201&0.61042&\color{sea}$+0.00841$\\
+SCD&1.45582&1.64805&\color{sea}$+0.19223$&1.35434&1.47229&\color{sea}$+0.11795$\\
+SSIM&0.71450&0.72098&\color{sea}$+0.00649$&0.52242&0.53611&\color{sea}$+0.01369$\\
+VIF&0.52045&0.64417&\color{sea}$+0.12372$&0.59504&0.64039&\color{sea}$+0.04535$\\
+Qabf&0.46593&0.57841&\color{sea}$+0.11249$&0.69816&0.70306&\color{sea}$+0.00490$\\
+MSE&3184.44350&2705.28830&\color{sea}$-479.15520$&2139.25610&1967.44130&\color{sea}$-171.81480$\\
+PSNR&14.13773&14.63509&\color{sea}$+0.49736$&15.57476&15.76789&\color{sea}$+0.19312$\\
+\bottomrule\end{tabular*}\end{center}
+RoadScene 的 VIF 和 Qabf 分别提高 23.77\% 和 24.14\%，OSDataset 分别提高 7.62\% 和 0.70\%。两组数据的改善幅度不同，尤其是 OSDataset 上的边缘保留指标 Qabf，绝对增量仅为 0.00490。
+\subt{表 2\quad 横向对比与推理开销}
+前两列数据表示 RASC-Fuse 优于该行方法的指标数。三种外部模型使用公开预训练权重，C2RF 使用重训练权重。RASC-Fuse 在两个数据集的 VIF 和 Qabf 上均排名第一。
+\begin{center}\small\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}\toprule
+方法 & RoadScene & OSDataset & 参数量 (M)& FLOPs (G)& 中位延时 (ms)\\\midrule
+C2RF&12/12&12/12&1.325&246.79&11.90\\
+CDDFuse&6/12&7/12&1.188&236.26&18.14\\
+IFCNN-MAX&10/12&8/12&0.084&16.99&0.46\\
+SeAFusion&12/12&11/12&0.167&21.77&1.03\\
+\midrule RASC-Fuse&--&--&1.338&248.57&13.35\\\bottomrule\end{tabular*}\end{center}
+相对 C2RF，参数量增加约 0.98\%，计算量增加约 0.72\%，中位延时增加 1.45 ms。测试使用 RTX 5090、FP32、$256\times256$ 输入和批量 1，预热 20 次后测量 100 次。FLOPs 统计卷积与矩阵乘法。测量期间 GPU 有其他负载，延时仅供参考。
+\par{\small 联合权重 SHA-256\quad\texttt{e7fd9510b652b8aa5a2455d06ca6ab5d5fbf12af3c7a23a5a5553989f8ea16b0}}
+\newpage
+\tit{验证集消融与模块贡献}
+联合续训采用随机种子 45。每个变体在两组数据上使用同一份权重。Full 同时启用 EDR、CCR 和 DSR，其他行各移除一个模块。论文主模型为 \textbf{w/o CCR}。粗体标记每列最优值。
+\subt{表 3\quad RoadScene（22 对）}
+\begin{center}\small\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}\toprule
+Variant&EN $\uparrow$&SD $\uparrow$&SF $\uparrow$&MI $\uparrow$&AG $\uparrow$&CC $\uparrow$\\\midrule
+Full&\textbf{7.345243}&\textbf{46.301953}&14.472868&3.294963&5.413228&0.686071\\
+w/o CCR&7.343864&46.262456&14.473523&3.288505&\textbf{5.413233}&0.686156\\
+w/o EDR&7.344532&46.287667&14.470468&3.288136&5.411993&\textbf{0.686289}\\
+w/o DSR&7.314927&45.259235&\textbf{14.477257}&\textbf{3.296333}&5.405352&0.682949\\
+\bottomrule\end{tabular*}\end{center}\vspace{-5pt}
+\begin{center}\small\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}\toprule
+Variant&SCD $\uparrow$&SSIM $\uparrow$&VIF $\uparrow$&Qabf $\uparrow$&MSE $\downarrow$&PSNR $\uparrow$\\\midrule
+Full&1.526082&0.733304&\textbf{0.675384}&\textbf{0.604549}&1957.770&16.060737\\
+w/o CCR&1.524724&0.733361&0.674316&0.604086&1957.419&16.063452\\
+w/o EDR&\textbf{1.526635}&\textbf{0.733395}&0.674285&0.603971&1959.201&16.059593\\
+w/o DSR&1.466864&0.733176&0.673445&0.602613&\textbf{1951.249}&\textbf{16.101361}\\
+\bottomrule\end{tabular*}\end{center}\vspace{-5pt}
+\subt{表 4\quad OSDataset（952 对）}
+\begin{center}\small\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}\toprule
+Variant&EN $\uparrow$&SD $\uparrow$&SF $\uparrow$&MI $\uparrow$&AG $\uparrow$&CC $\uparrow$\\\midrule
+Full&7.341450&45.978278&46.005646&\textbf{2.570476}&18.400922&0.618679\\
+w/o CCR&7.341768&45.974995&\textbf{46.013409}&2.566936&18.405258&0.618934\\
+w/o EDR&\textbf{7.343901}&\textbf{46.017561}&46.006911&2.565147&\textbf{18.408117}&\textbf{0.619294}\\
+w/o DSR&7.340258&45.557137&45.957006&2.556887&18.381905&0.614799\\
+\bottomrule\end{tabular*}\end{center}\vspace{-5pt}
+\begin{center}\small\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}\toprule
+Variant&SCD $\uparrow$&SSIM $\uparrow$&VIF $\uparrow$&Qabf $\uparrow$&MSE $\downarrow$&PSNR $\uparrow$\\\midrule
+Full&1.578632&0.536305&\textbf{0.565265}&\textbf{0.660912}&2403.001&14.781630\\
+w/o CCR&1.579511&0.536320&0.564778&0.660751&\textbf{2401.447}&\textbf{14.784196}\\
+w/o EDR&\textbf{1.581439}&0.536277&0.564370&0.660607&2403.676&14.782066\\
+w/o DSR&1.541491&\textbf{0.536916}&0.559325&0.658457&2408.945&14.777474\\
+\bottomrule\end{tabular*}\end{center}\vspace{-5pt}
+\subt{如何解释模块贡献}
+\textbf{DSR} 在 RoadScene 和 OSDataset 上分别改善 8 项和 11 项指标。OSDataset 的 VIF 提高 0.005940，但 SSIM 降低 0.000611。该组实验中，DSR 的改善覆盖面最广。
+\par\textbf{EDR} 分别改善 9 项和 5 项。两组的 MI、VIF 和 Qabf 均提高，但 OSDataset 的 SD 与 AG 下降。
+\par\textbf{CCR} 分别改善 6 项和 4 项。保留 CCR 能提高两组的 MI 和 VIF，移除后两组的 MSE 与 PSNR 均更好。主模型采用后者。
+\par\textbf{归因范围}\quad EDR 与 DSR 的对照均开启了 CCR。要分离主模型中各项改动的贡献，应保持 CCR 关闭，分别移除 EDR、恢复原门控、移除 DSR 或恢复原融合损失。现有单次实验无法估计多次训练的波动。
+\end{document}

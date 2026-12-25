@@ -1,0 +1,1 @@
+Warm-start from original OS baseline complete weights; frozen encoder/decoder; baseline fusion architecture; fusion-only fine-tuning lr1e-5. Seed42. Two arms MI=0/.1. Source reliability floor1 removes SAR edge attenuation. Validation checks every10 epochs up to50. Compare against original baseline. Diagnostic32 samples in result/os-diagnosis/reconstruction.json.

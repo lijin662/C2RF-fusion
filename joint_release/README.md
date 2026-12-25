@@ -1,0 +1,11 @@
+# RASC-Fuse shared-weight snapshot
+
+The held-out release uses CIG with Encoder Detail Refinement (EDR) and Decoder Scale Refinement (DSR). RFL supervises training. RoadScene (visible + infrared) and OSDataset (optical + SAR) use the same architecture and identical checkpoint SHA-256 e7fd9510b652b8aa5a2455d06ca6ab5d5fbf12af3c7a23a5a5553989f8ea16b0. The test split contains 23 and 1,696 pairs respectively. Each suite improves on retrained C2RF for 12 of 12 metrics. The checkpoint was selected without CCR.
+
+EDR refines each encoded modality's detail through 3×3 and 7×7 average-pool residuals. Positive cosine similarity gates the fine residual before fusion. CIG calibrates the cross-modal gates. DSR follows image decoding and adds a learned local high-pass correction and a centered low-frequency correction from a 5×5 average pool. Draw one shared encoder–fusion–decoder path, with dataset labels on the paired inputs and one checkpoint annotated above the backbone. Draw RFL as a dashed training-only connection. Inputs are already aligned.
+
+CCR (Context-Calibrated Residual) is a validation-only candidate placed after feature fusion and before decoding. It improved 6/12 RoadScene metrics and 4/12 OSDataset metrics versus the matched no-CCR configuration. Use the validation CSV for that comparison and the separate test CSV for the held-out baseline comparison.
+
+The snapshot includes the trained architecture, experiment drivers and verified metric tables. The drivers expect the original RASC-Fuse experiment assets, prepared datasets and external initialization checkpoint used for joint continuation. Set RASC_ORIGINAL to the location of that original experiment checkout when using a separate copy. Use RASC_CCR=1 for the optional candidate and RASC_JOINT_STAGE=encoder or decoder for the corresponding single-stage ablations. Datasets, checkpoints, logs and figure images containing data samples are stored outside the release.
+
+The local comparison panels use identical crop coordinates and shared contrast limits for both methods. Grouping uses visible texture descriptors, and selected regions emphasize image differences. The absolute difference map measures disagreement between outputs.
